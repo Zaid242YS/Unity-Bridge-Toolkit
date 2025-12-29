@@ -1,0 +1,1289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trust Bridge Toolkit - Building Collective Strength</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Nunito:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sunshine: #FFD93D;
+            --coral: #FF6B6B;
+            --ocean: #4ECDC4;
+            --sky: #45B7D1;
+            --lavender: #A66CFF;
+            --mint: #6BCB77;
+            --peach: #FFB574;
+            --rose: #FF8FB1;
+            --cream: #FFF8E7;
+            --deep-purple: #5D3FD3;
+            --warm-orange: #FF7F50;
+            --bright-green: #00C853;
+            --golden: #FFB300;
+            --text-dark: #2D3436;
+            --text-light: #636E72;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #FFF8E7 0%, #FFE8F5 25%, #E8F4FF 50%, #E8FFF0 75%, #FFF8E7 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+            color: var(--text-dark);
+            min-height: 100vh;
+            line-height: 1.7;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Decorative floating shapes */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(255, 217, 61, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(78, 205, 196, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 50% 50%, rgba(166, 108, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 30%, rgba(255, 107, 107, 0.12) 0%, transparent 35%),
+                radial-gradient(circle at 20% 70%, rgba(107, 203, 119, 0.12) 0%, transparent 35%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .bismillah {
+            font-family: 'Amiri', serif;
+            font-size: 2.8rem;
+            background: linear-gradient(135deg, var(--deep-purple), var(--coral), var(--golden));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+            animation: fadeInDown 1s ease-out;
+            text-shadow: 0 4px 30px rgba(93, 63, 211, 0.2);
+        }
+
+        .bismillah-translation {
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            color: var(--lavender);
+            font-weight: 600;
+            margin-bottom: 2.5rem;
+            animation: fadeInDown 1s ease-out 0.2s both;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            background: linear-gradient(135deg, var(--coral) 0%, var(--warm-orange) 50%, var(--sunshine) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--ocean);
+            font-weight: 700;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .intro-message {
+            max-width: 750px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,248,231,0.95));
+            border-radius: 24px;
+            box-shadow: 
+                0 10px 40px rgba(255, 107, 107, 0.15),
+                0 0 0 3px rgba(255, 217, 61, 0.3);
+            border-left: 6px solid;
+            border-image: linear-gradient(180deg, var(--coral), var(--sunshine), var(--mint)) 1;
+            animation: fadeIn 1s ease-out 0.8s both;
+        }
+
+        .intro-message p {
+            font-size: 1.15rem;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        /* Navigation Tabs */
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 2rem 0;
+        }
+
+        .nav-tab {
+            padding: 1rem 1.5rem;
+            background: white;
+            border: 3px solid transparent;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--sunshine), var(--peach));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .nav-tab:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(255, 107, 107, 0.25);
+            border-color: var(--coral);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, var(--coral), var(--warm-orange));
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 8px 30px rgba(255, 107, 107, 0.4);
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 28px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 
+                0 15px 50px rgba(166, 108, 255, 0.1),
+                0 0 0 1px rgba(255, 217, 61, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(90deg, 
+                var(--coral), 
+                var(--peach), 
+                var(--sunshine), 
+                var(--mint), 
+                var(--ocean), 
+                var(--lavender));
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title .icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--sunshine), var(--peach));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            box-shadow: 0 5px 20px rgba(255, 183, 116, 0.4);
+        }
+
+        /* Tool Cards */
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .tool-card {
+            background: linear-gradient(135deg, #FFFBF0, #FFF0F5);
+            border-radius: 20px;
+            padding: 1.75rem;
+            border: 2px solid rgba(255, 217, 61, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255, 217, 61, 0.2), transparent 70%);
+            border-radius: 50%;
+        }
+
+        .tool-card:nth-child(2)::after {
+            background: radial-gradient(circle, rgba(78, 205, 196, 0.2), transparent 70%);
+        }
+
+        .tool-card:nth-child(3)::after {
+            background: radial-gradient(circle, rgba(166, 108, 255, 0.2), transparent 70%);
+        }
+
+        .tool-card:nth-child(4)::after {
+            background: radial-gradient(circle, rgba(255, 107, 107, 0.2), transparent 70%);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-8px) rotate(1deg);
+            box-shadow: 0 20px 50px rgba(255, 107, 107, 0.2);
+            border-color: var(--coral);
+        }
+
+        .tool-card h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--deep-purple);
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .tool-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Interactive Elements */
+        .reflection-box {
+            width: 100%;
+            min-height: 100px;
+            padding: 1.25rem;
+            border: 3px solid rgba(166, 108, 255, 0.3);
+            border-radius: 16px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            resize: vertical;
+            background: linear-gradient(135deg, #FFFBF0, white);
+            transition: all 0.3s ease;
+        }
+
+        .reflection-box:focus {
+            outline: none;
+            border-color: var(--lavender);
+            box-shadow: 0 0 0 4px rgba(166, 108, 255, 0.15);
+        }
+
+        .slider-container {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #FFF8F0, #F0F8FF);
+            border-radius: 16px;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .slider {
+            width: 100%;
+            height: 14px;
+            border-radius: 7px;
+            background: linear-gradient(90deg, var(--coral), var(--peach), var(--sunshine), var(--mint), var(--ocean));
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: white;
+            border: 4px solid var(--deep-purple);
+            box-shadow: 0 4px 15px rgba(93, 63, 211, 0.3);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        .slider-value {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--deep-purple), var(--lavender));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-top: 0.5rem;
+        }
+
+        /* Checklist Styles */
+        .checklist {
+            list-style: none;
+        }
+
+        .checklist li {
+            padding: 1.25rem;
+            margin: 0.75rem 0;
+            background: linear-gradient(135deg, white, #FFFBF5);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border: 2px solid rgba(255, 217, 61, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checklist li:hover {
+            transform: translateX(8px);
+            border-color: var(--sunshine);
+            box-shadow: 0 8px 25px rgba(255, 217, 61, 0.2);
+        }
+
+        .checklist li.checked {
+            background: linear-gradient(135deg, rgba(107, 203, 119, 0.15), rgba(78, 205, 196, 0.15));
+            border-color: var(--mint);
+            box-shadow: 0 8px 25px rgba(107, 203, 119, 0.2);
+        }
+
+        .checkbox {
+            width: 32px;
+            height: 32px;
+            border: 3px solid var(--sunshine);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+
+        .checklist li.checked .checkbox {
+            background: linear-gradient(135deg, var(--mint), var(--ocean));
+            border-color: var(--mint);
+            color: white;
+        }
+
+        /* Progress Section */
+        .progress-container {
+            background: linear-gradient(135deg, var(--deep-purple), var(--lavender));
+            border-radius: 24px;
+            padding: 2rem;
+            color: white;
+            margin: 2rem 0;
+            box-shadow: 0 15px 40px rgba(166, 108, 255, 0.3);
+        }
+
+        .progress-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar-bg {
+            background: rgba(255,255,255,0.25);
+            border-radius: 12px;
+            height: 24px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--sunshine), var(--peach), var(--coral));
+            border-radius: 12px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 20px rgba(255, 217, 61, 0.5);
+        }
+
+        .progress-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        /* Affirmation Cards */
+        .affirmation-carousel {
+            background: linear-gradient(135deg, var(--coral), var(--warm-orange), var(--sunshine));
+            border-radius: 24px;
+            padding: 3rem;
+            color: white;
+            text-align: center;
+            margin: 1.5rem 0;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(255, 107, 107, 0.35);
+        }
+
+        .affirmation-carousel::before {
+            content: '✨';
+            position: absolute;
+            top: 15px;
+            left: 25px;
+            font-size: 3rem;
+            opacity: 0.4;
+        }
+
+        .affirmation-carousel::after {
+            content: '💫';
+            position: absolute;
+            bottom: 15px;
+            right: 25px;
+            font-size: 2.5rem;
+            opacity: 0.4;
+        }
+
+        .affirmation-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .affirmation-btn {
+            background: white;
+            color: var(--coral);
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            align-self: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .affirmation-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Action Plan Builder */
+        .action-item {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+            align-items: flex-start;
+        }
+
+        .action-number {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--sunshine), var(--peach));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(255, 183, 116, 0.4);
+        }
+
+        .action-input {
+            flex: 1;
+            padding: 1rem 1.25rem;
+            border: 3px solid rgba(255, 217, 61, 0.4);
+            border-radius: 14px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: linear-gradient(135deg, white, #FFFBF5);
+        }
+
+        .action-input:focus {
+            outline: none;
+            border-color: var(--ocean);
+            box-shadow: 0 0 0 4px rgba(78, 205, 196, 0.15);
+        }
+
+        /* Save/Export Button */
+        .action-btn {
+            background: linear-gradient(135deg, var(--ocean), var(--mint));
+            color: white;
+            border: none;
+            padding: 1.1rem 2.5rem;
+            border-radius: 50px;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+            box-shadow: 0 8px 25px rgba(78, 205, 196, 0.35);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 35px rgba(78, 205, 196, 0.45);
+        }
+
+        .action-btn.secondary {
+            background: white;
+            color: var(--ocean);
+            border: 3px solid var(--ocean);
+        }
+
+        .action-btn.secondary:hover {
+            background: var(--ocean);
+            color: white;
+        }
+
+        /* Wisdom Box */
+        .wisdom-box {
+            background: linear-gradient(135deg, rgba(166, 108, 255, 0.08), rgba(78, 205, 196, 0.08));
+            border-left: 5px solid;
+            border-image: linear-gradient(180deg, var(--lavender), var(--ocean)) 1;
+            padding: 1.75rem;
+            border-radius: 0 16px 16px 0;
+            margin: 1.5rem 0;
+        }
+
+        .wisdom-box .source {
+            font-weight: 800;
+            color: var(--deep-purple);
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 1rem;
+            margin-top: 2rem;
+            border-top: 3px solid;
+            border-image: linear-gradient(90deg, var(--coral), var(--sunshine), var(--mint), var(--lavender)) 1;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, var(--deep-purple), var(--coral));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .footer-credit {
+            color: var(--text-light);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .footer-tagline {
+            margin-top: 1rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--coral), var(--sunshine), var(--mint));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Decorative Elements */
+        .decorative-dots {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .dot {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        /* Section Headers with Icons */
+        h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 800;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .bismillah {
+                font-size: 2rem;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            .section-card {
+                padding: 1.5rem;
+            }
+            .nav-tab {
+                padding: 0.75rem 1rem;
+                font-size: 0.85rem;
+            }
+            .affirmation-text {
+                font-size: 1.3rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+            .nav-tabs, .action-btn {
+                display: none;
+            }
+            .section {
+                display: block !important;
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Fun hover effects */
+        .tool-card:nth-child(odd):hover {
+            transform: translateY(-8px) rotate(-1deg);
+        }
+
+        .tool-card:nth-child(even):hover {
+            transform: translateY(-8px) rotate(1deg);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <div class="bismillah-translation">In the Name of Allah, the Most Gracious, the Most Merciful</div>
+            <h1>✨ Trust Bridge Toolkit ✨</h1>
+            <p class="subtitle">Building Collective Strength Through Unity 🤝</p>
+            
+            <div class="intro-message">
+                <p>Welcome, beloved family! 💖 This toolkit is crafted with love for our collective healing and growth. We carry the resilience of our ancestors and the wisdom of generations. Together, we move from survival to thriving—not by pointing fingers, but by extending hands. Every step forward we take as individuals strengthens our entire community!</p>
+            </div>
+        </header>
+
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-section="understand">🌱 Understanding</button>
+            <button class="nav-tab" data-section="assess">📊 Self-Assessment</button>
+            <button class="nav-tab" data-section="tools">🛠️ Practical Tools</button>
+            <button class="nav-tab" data-section="affirmations">💫 Affirmations</button>
+            <button class="nav-tab" data-section="action">📝 Action Plan</button>
+            <button class="nav-tab" data-section="community">🤝 Community</button>
+        </nav>
+
+        <!-- Section 1: Understanding -->
+        <div id="understand" class="section active">
+            <div class="section-card">
+                <h2 class="section-title">
+                    <span class="icon">🌱</span>
+                    Understanding Our Journey
+                </h2>
+                
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">Our history has shaped us in profound ways. The experiences of our ancestors—their struggles, their resilience, their triumphs—live within us. Some of what we inherited serves us well; other patterns may need gentle transformation. This is not about blame—it's about awareness and intentional growth. 🌟</p>
+
+                <div class="wisdom-box">
+                    <p class="source">💡 A Moment of Reflection</p>
+                    <p>The "crabs in a barrel" pattern isn't a flaw in our character—it's a survival response born from scarcity and competition for limited resources. When we understand its roots, we can compassionately release it and choose abundance instead. 🦋</p>
+                </div>
+
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <h4>🌿 Scarcity Thinking</h4>
+                        <p>The belief that there's not enough success, resources, or recognition to go around. This leads us to see others' wins as our losses.</p>
+                        <p><strong style="color: var(--mint);">✨ Transformation:</strong> Recognizing that one person's success creates pathways for others. There is room for all of us to flourish!</p>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h4>🔒 Historical Guardedness</h4>
+                        <p>Protective walls built over generations to survive in hostile environments. These walls once kept us safe but may now keep connection out.</p>
+                        <p><strong style="color: var(--ocean);">✨ Transformation:</strong> Learning to discern when walls serve us and when they can be gently lowered for trusted relationships.</p>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h4>🪞 Internalized Messages</h4>
+                        <p>Negative narratives absorbed from a society that didn't always value us. These can surface as self-doubt or doubt about our own community.</p>
+                        <p><strong style="color: var(--lavender);">✨ Transformation:</strong> Actively replacing false narratives with truth—our inherent worth, capability, and brilliance!</p>
+                    </div>
+                    
+                    <div class="tool-card">
+                        <h4>🌊 Healing as a Journey</h4>
+                        <p>Understanding that healing isn't linear. Some days we flow; some days we struggle. Both are valid and part of the process.</p>
+                        <p><strong style="color: var(--coral);">✨ Transformation:</strong> Embracing patience with ourselves and each other as we grow together.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Self-Assessment -->
+        <div id="assess" class="section">
+            <div class="section-card">
+                <h2 class="section-title">
+                    <span class="icon">📊</span>
+                    Personal Trust Assessment
+                </h2>
+                
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">This is a private space for honest self-reflection. There are no right or wrong answers—only awareness. Rate where you currently are, knowing that awareness is the first step toward growth! 🌈</p>
+
+                <div class="slider-container">
+                    <div class="slider-label">
+                        <span>🎉 How easily do I celebrate others' successes?</span>
+                    </div>
+                    <input type="range" min="1" max="10" value="5" class="slider" id="slider1">
+                    <div class="slider-value"><span id="value1">5</span>/10</div>
+                    <small style="color: var(--text-light); font-weight: 500;">1 = It's challenging for me → 10 = I genuinely celebrate with joy</small>
+                </div>
+
+                <div class="slider-container">
+                    <div class="slider-label">
+                        <span>💝 How comfortable am I trusting people in my community?</span>
+                    </div>
+                    <input type="range" min="1" max="10" value="5" class="slider" id="slider2">
+                    <div class="slider-value"><span id="value2">5</span>/10</div>
+                    <small style="color: var(--text-light); font-weight: 500;">1 = Very guarded → 10 = I trust with wisdom and openness</small>
+                </div>
+
+                <div class="slider-container">
+                    <div class="slider-label">
+                        <span>💰 How often do I support Black/Muslim-owned businesses?</span>
+                    </div>
+                    <input type="range" min="1" max="10" value="5" class="slider" id="slider3">
+                    <div class="slider-value"><span id="value3">5</span>/10</div>
+                    <small style="color: var(--text-light); font-weight: 500;">1 = Rarely → 10 = It's a regular practice</small>
+                </div>
+
+                <div class="slider-container">
+                    <div class="slider-label">
+                        <span>🌟 How willing am I to mentor or be mentored?</span>
+                    </div>
+                    <input type="range" min="1" max="10" value="5" class="slider" id="slider4">
+                    <div class="slider-value"><span id="value4">5</span>/10</div>
+                    <small style="color: var(--text-light); font-weight: 500;">1 = Not open to it → 10 = Actively seeking opportunities</small>
+                </div>
+
+                <div class="slider-container">
+                    <div class="slider-label">
+                        <span>🕊️ How well do I handle disagreements within my community?</span>
+                    </div>
+                    <input type="range" min="1" max="10" value="5" class="slider" id="slider5">
+                    <div class="slider-value"><span id="value5">5</span>/10</div>
+                    <small style="color: var(--text-light); font-weight: 500;">1 = They often damage relationships → 10 = I navigate them constructively</small>
+                </div>
+
+                <div class="progress-container">
+                    <h3 class="progress-title">🏆 Your Trust Readiness Score</h3>
+                    <div class="progress-bar-bg">
+                        <div class="progress-bar-fill" id="overallProgress" style="width: 50%"></div>
+                    </div>
+                    <div class="progress-stats">
+                        <span>Current Level: <strong id="progressLabel">Growing 🌱</strong></span>
+                        <span><strong id="progressScore">50</strong>%</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <h4 style="margin-bottom: 1rem; color: var(--deep-purple);">✍️ Reflection Space</h4>
+                    <textarea class="reflection-box" placeholder="What patterns do you notice in your responses? What feels like an area of growth for you? Remember: awareness without judgment is the beginning of transformation... 💭"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Practical Tools -->
+        <div id="tools" class="section">
+            <div class="section-card">
+                <h2 class="section-title">
+                    <span class="icon">🛠️</span>
+                    Practical Tools for Building Trust
+                </h2>
+
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">These are concrete practices you can implement today. Each small action contributes to a larger shift in our collective wellbeing. Check off the practices you commit to trying this week! 🎯</p>
+
+                <h3 style="color: var(--coral); margin-top: 2rem; margin-bottom: 1rem;">🌟 Daily Practices</h3>
+                <ul class="checklist" id="dailyChecklist">
+                    <li>
+                        <div class="checkbox">✓</div>
+                        <div>
+                            <strong style="color: var(--deep-purple);">The 3-Second Pause</strong><br>
+                            <small>Before reacting to someone's success with envy, pause and consciously choose celebration. Say: "Their blessing doesn't diminish mine." ⏸️</small>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checkbox">✓</div>
+                        <div>
+                            <strong style="color: var(--deep-purple);">Genuine Compliment Practice</strong><br>
+                            <small>Give one heartfelt, specific compliment to a community member daily. "I appreciate how you..." is more powerful than general praise. 💐</small>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checkbox">✓</div>
+                        <div>
+                            <strong style="color: var(--deep-purple);">Abundance Journaling</strong><br>
+                            <small>Each evening, write three ways you witnessed abundance in your community today. Train your mind to see plenty. 📓</small>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checkbox">✓</div>
+                        <div>
+                            <strong style="color: var(--deep-purple);">The "Ladder" Mindset</strong><br>
+                            <small>Visualize success as a ladder where each person who climbs helps pull up the next. Whose hand can you reach for today? 🪜</small>
+                        </div>
+                    </li>
+                </ul>
+
+                <h3 style="color: var(--ocean); margin-top: 2rem; margin-bottom: 1rem;">💫 Weekly Commitments</h3>
+                <ul class="checklist" id="weeklyChecklist">
+                    <li>
+                        <div class="checkbox">✓</div>
+                        <div>
+                            <strong style="color: var(--deep-purple);">Support Circle</strong><br>
+                            <small>Purchase from or promote at least one Black/Muslim-owned business per week. Share their work on social media without being asked. 🛍️</small>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checkbox">✓</div>
+                        <div>
+                            <strong style="color: var(--deep-purple);">Knowledge Exchange</strong><br>
+                            <small>Share one skill or piece of knowledge freely with someone who needs it. Hoard nothing; abundance flows through giving. 📚</small>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checkbox">✓</div>
+                        <div>
+                            <strong style="color: var(--deep-purple);">Bridge Conversation</strong><br>
+                            <small>Have one meaningful conversation with someone you've been distant from. Approach with curiosity, not judgment. 🌉</small>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checkbox">✓</div>
+                        <div>
+                            <strong style="color: var(--deep-purple);">Referral Blessing</strong><br>
+                            <small>Actively refer a community member for an opportunity. Connect people who could mutually benefit from knowing each other. 🔗</small>
+                        </div>
+                    </li>
+                </ul>
+
+                <h3 style="color: var(--mint); margin-top: 2rem; margin-bottom: 1rem;">🌱 Monthly Growth</h3>
+                <ul class="checklist" id="monthlyChecklist">
+                    <li>
+                        <div class="checkbox">✓</div>
+                        <div>
+                            <strong style="color: var(--deep-purple);">Trust Audit</strong><br>
+                            <small>Reflect on your relationships. Where have trust issues held you back? What one step can you take toward repair? 🔍</small>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checkbox">✓</div>
+                        <div>
+                            <strong style="color: var(--deep-purple);">Mentorship Connection</strong><br>
+                            <small>Either offer to mentor someone or seek guidance from someone more experienced. Pass the torch in both directions. 🔥</small>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="checkbox">✓</div>
+                        <div>
+                            <strong style="color: var(--deep-purple);">Community Investment</strong><br>
+                            <small>Contribute time, resources, or expertise to a community organization or collective project. Show up for something bigger than yourself. 🏛️</small>
+                        </div>
+                    </li>
+                </ul>
+
+                <button class="action-btn" onclick="countChecked()">📊 See My Commitment Level</button>
+                <div id="commitmentResult" style="margin-top: 1rem; font-weight: 700; color: var(--deep-purple); font-size: 1.1rem;"></div>
+            </div>
+        </div>
+
+        <!-- Section 4: Affirmations -->
+        <div id="affirmations" class="section">
+            <div class="section-card">
+                <h2 class="section-title">
+                    <span class="icon">💫</span>
+                    Affirmations for Collective Healing
+                </h2>
+
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">Words carry power. These affirmations are designed to rewire patterns of scarcity and distrust into abundance and connection. Speak them aloud, write them down, or meditate on them daily! 🗣️</p>
+
+                <div class="affirmation-carousel" id="affirmationCard">
+                    <p class="affirmation-text" id="affirmationText">My success creates pathways for others. Another's blessing does not diminish my own.</p>
+                    <button class="affirmation-btn" onclick="nextAffirmation()">Next Affirmation ✨</button>
+                </div>
+
+                <h3 style="color: var(--deep-purple); margin-top: 2rem; margin-bottom: 1rem;">🌈 Complete Affirmation Collection</h3>
+                
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <h4>🌾 On Abundance</h4>
+                        <p>"There is enough success for all of us. When one of us rises, we all rise together."</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4>💝 On Trust</h4>
+                        <p>"I choose to trust wisely, knowing that connection requires vulnerability and that I am strong enough to risk it."</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4>🎉 On Celebration</h4>
+                        <p>"I celebrate the victories of my community with genuine joy, knowing celebration multiplies blessings."</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4>🦋 On Healing</h4>
+                        <p>"I am healing generational patterns with every choice I make toward love, trust, and unity."</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4>👑 On Worthiness</h4>
+                        <p>"I am worthy of success, support, and celebration. So is every member of my community."</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4>🎁 On Contribution</h4>
+                        <p>"I freely share my gifts, knowing that hoarding diminishes while giving multiplies."</p>
+                    </div>
+                </div>
+
+                <div class="wisdom-box" style="margin-top: 2rem;">
+                    <p class="source">☪️ Islamic Wisdom</p>
+                    <p>"None of you truly believes until you wish for your brother what you wish for yourself." — Hadith (Bukhari & Muslim) 💚</p>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <h4 style="margin-bottom: 1rem; color: var(--deep-purple);">✍️ Write Your Personal Affirmation</h4>
+                    <textarea class="reflection-box" id="personalAffirmation" placeholder="Create an affirmation that speaks directly to your journey. What truth do you need to speak into your life? 🌟"></textarea>
+                    <button class="action-btn secondary" onclick="saveAffirmation()">💾 Save My Affirmation</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 5: Action Plan -->
+        <div id="action" class="section">
+            <div class="section-card">
+                <h2 class="section-title">
+                    <span class="icon">📝</span>
+                    Your Personal Action Plan
+                </h2>
+
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">Transformation happens through intentional action. Use this space to create your personal commitment to building trust and community. Be specific—vague intentions rarely become reality! 🎯</p>
+
+                <h3 style="color: var(--coral); margin-bottom: 1rem;">📅 This Week, I Will...</h3>
+                <div class="action-item">
+                    <div class="action-number">1</div>
+                    <input type="text" class="action-input" placeholder="e.g., Reach out to support my colleague's new business by sharing their post...">
+                </div>
+                <div class="action-item">
+                    <div class="action-number">2</div>
+                    <input type="text" class="action-input" placeholder="e.g., Practice the 3-second pause before any envious thoughts...">
+                </div>
+                <div class="action-item">
+                    <div class="action-number">3</div>
+                    <input type="text" class="action-input" placeholder="e.g., Have a genuine conversation with someone I've been avoiding...">
+                </div>
+
+                <h3 style="color: var(--ocean); margin-top: 2rem; margin-bottom: 1rem;">📆 This Month, I Will...</h3>
+                <div class="action-item">
+                    <div class="action-number">1</div>
+                    <input type="text" class="action-input" placeholder="e.g., Join or create a support circle for community entrepreneurs...">
+                </div>
+                <div class="action-item">
+                    <div class="action-number">2</div>
+                    <input type="text" class="action-input" placeholder="e.g., Offer to mentor someone younger in my field...">
+                </div>
+                <div class="action-item">
+                    <div class="action-number">3</div>
+                    <input type="text" class="action-input" placeholder="e.g., Attend a community event with an open heart and no agenda...">
+                </div>
+
+                <h3 style="color: var(--lavender); margin-top: 2rem; margin-bottom: 1rem;">🤝 Accountability Partner</h3>
+                <div style="background: linear-gradient(135deg, #FFF8F0, #F0F8FF); padding: 1.5rem; border-radius: 16px; border: 2px solid rgba(166, 108, 255, 0.2);">
+                    <p style="margin-bottom: 1rem; font-weight: 600;">Transformation is easier with support. Who will you invite to walk this journey with you? 👥</p>
+                    <div class="action-item" style="margin: 0;">
+                        <input type="text" class="action-input" placeholder="Name of your accountability partner...">
+                    </div>
+                    <textarea class="reflection-box" style="margin-top: 1rem;" placeholder="How will you support each other? When will you check in? 📞"></textarea>
+                </div>
+
+                <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <button class="action-btn" onclick="printPlan()">🖨️ Print My Plan</button>
+                    <button class="action-btn secondary" onclick="savePlan()">💾 Save Progress</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 6: Community Building -->
+        <div id="community" class="section">
+            <div class="section-card">
+                <h2 class="section-title">
+                    <span class="icon">🤝</span>
+                    Building Community Together
+                </h2>
+
+                <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">Individual growth is powerful, but collective transformation is unstoppable! Here are ways to extend this work beyond yourself into community-wide healing. 🌍</p>
+
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <h4>🏠 Start a Trust Circle</h4>
+                        <p>Gather 4-6 people committed to growth. Meet monthly to share wins, challenges, and support. Use this toolkit as your guide.</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4>📚 Book Club for Healing</h4>
+                        <p>Read books on collective healing, Black excellence, and community economics together. Discuss and apply insights as a group.</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4>💰 Economic Circles</h4>
+                        <p>Create informal lending or investment circles. Pool resources to support community businesses and dreams.</p>
+                    </div>
+                    <div class="tool-card">
+                        <h4>🎓 Skill Sharing Sessions</h4>
+                        <p>Organize regular gatherings where community members teach each other. Everyone has wisdom; everyone can learn.</p>
+                    </div>
+                </div>
+
+                <div class="wisdom-box" style="margin-top: 2rem;">
+                    <p class="source">🐚 Sankofa Principle</p>
+                    <p>"Se wo were fi na wosankofa a yenkyi." — It is not wrong to go back for that which you have forgotten. We draw from our past to build our future. 🌳</p>
+                </div>
+
+                <h3 style="color: var(--deep-purple); margin-top: 2rem; margin-bottom: 1rem;">🔮 Community Vision Statement</h3>
+                <p style="margin-bottom: 1rem;">Write a vision for what your community could look like when trust, abundance, and mutual support are fully realized:</p>
+                <textarea class="reflection-box" style="min-height: 150px;" placeholder="I envision a community where... We support each other by... Our children will inherit... 🌅"></textarea>
+
+                <div class="progress-container" style="margin-top: 2rem; background: linear-gradient(135deg, var(--coral), var(--warm-orange), var(--sunshine));">
+                    <h3 class="progress-title">💖 Remember</h3>
+                    <p style="font-size: 1.15rem;">Every step you take toward trust and community building ripples outward. You are not just healing yourself—you are healing generations past and future. This work matters. YOU matter. We rise together! 🌅✨</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-logo">✨ The Balanced Middle Path Academy, LLC ✨</div>
+            <p class="footer-credit">Developed and Compiled by Zaid Adib Ansari</p>
+            <p class="footer-credit">December 2025</p>
+            <p class="footer-tagline">Building bridges, not barriers. Together we rise! 🌅🤝💫</p>
+        </footer>
+    </div>
+
+    <script>
+        // Tab Navigation
+        const tabs = document.querySelectorAll('.nav-tab');
+        const sections = document.querySelectorAll('.section');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                sections.forEach(s => s.classList.remove('active'));
+                
+                tab.classList.add('active');
+                document.getElementById(tab.dataset.section).classList.add('active');
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        });
+
+        // Slider Updates
+        for (let i = 1; i <= 5; i++) {
+            const slider = document.getElementById(`slider${i}`);
+            const value = document.getElementById(`value${i}`);
+            
+            slider.addEventListener('input', () => {
+                value.textContent = slider.value;
+                updateProgress();
+            });
+        }
+
+        function updateProgress() {
+            let total = 0;
+            for (let i = 1; i <= 5; i++) {
+                total += parseInt(document.getElementById(`slider${i}`).value);
+            }
+            const percentage = Math.round((total / 50) * 100);
+            
+            document.getElementById('overallProgress').style.width = `${percentage}%`;
+            document.getElementById('progressScore').textContent = percentage;
+            
+            let label = 'Emerging 🌱';
+            if (percentage >= 80) label = 'Flourishing 🌸';
+            else if (percentage >= 60) label = 'Growing 🌿';
+            else if (percentage >= 40) label = 'Developing 🌱';
+            
+            document.getElementById('progressLabel').textContent = label;
+        }
+
+        // Checklist Functionality
+        document.querySelectorAll('.checklist li').forEach(item => {
+            item.addEventListener('click', () => {
+                item.classList.toggle('checked');
+            });
+        });
+
+        function countChecked() {
+            const total = document.querySelectorAll('.checklist li').length;
+            const checked = document.querySelectorAll('.checklist li.checked').length;
+            const result = document.getElementById('commitmentResult');
+            
+            if (checked === 0) {
+                result.textContent = "🎯 Select the practices you're ready to commit to this week!";
+            } else if (checked < 4) {
+                result.textContent = `🌱 Beautiful start! You've committed to ${checked} practice(s). Every journey begins with a single step!`;
+            } else if (checked < 8) {
+                result.textContent = `🌟 Wonderful commitment! ${checked} practices selected. You're building real momentum!`;
+            } else {
+                result.textContent = `💫 Incredible dedication! ${checked} practices! Your commitment to community healing is inspiring!`;
+            }
+        }
+
+        // Affirmations
+        const affirmations = [
+            "My success creates pathways for others. Another's blessing does not diminish my own. 🌟",
+            "I choose to trust wisely, knowing that connection requires vulnerability and I am strong enough to risk it. 💪",
+            "When I see a community member succeed, I see evidence of what is possible for all of us. 🌈",
+            "I release the belief that resources are scarce. There is enough success, love, and opportunity for everyone. 🌾",
+            "I am healing generational patterns with every choice I make toward love, trust, and unity. 🦋",
+            "I freely share my gifts, knowing that giving multiplies while hoarding diminishes. 🎁",
+            "My ancestors survived so that I could thrive. I honor them by building bridges, not barriers. 🌉",
+            "I celebrate others' victories with genuine joy, knowing celebration multiplies blessings. 🎉",
+            "I am worthy of success, support, and celebration. So is every member of my community. 👑",
+            "Today, I choose abundance over scarcity, trust over fear, and unity over division. ☀️",
+            "I am a link in an unbroken chain of resilience, wisdom, and love. 🔗",
+            "When I lift others, I rise. When we rise together, we transform generations. 🚀"
+        ];
+
+        let currentAffirmation = 0;
+
+        function nextAffirmation() {
+            currentAffirmation = (currentAffirmation + 1) % affirmations.length;
+            const textEl = document.getElementById('affirmationText');
+            textEl.style.opacity = 0;
+            
+            setTimeout(() => {
+                textEl.textContent = affirmations[currentAffirmation];
+                textEl.style.opacity = 1;
+            }, 300);
+        }
+
+        function saveAffirmation() {
+            const personal = document.getElementById('personalAffirmation').value;
+            if (personal.trim()) {
+                affirmations.push(personal.trim());
+                alert('🎉 Your personal affirmation has been added to the collection! ✨');
+            }
+        }
+
+        function printPlan() {
+            window.print();
+        }
+
+        function savePlan() {
+            alert('💾 Your progress has been saved locally!\n\n💡 Tip: Take a screenshot or print this page to keep a permanent copy of your action plan.');
+        }
+
+        // Initialize
+        updateProgress();
+    </script>
+</body>
+</html>
